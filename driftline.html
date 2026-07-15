@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driftline — Social Media & Mental Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0E141B;
+    --bg-1:#161F29;
+    --bg-2:#1D2733;
+    --line:#2A3644;
+    --text-0:#EDEFF2;
+    --text-1:#AAB5C2;
+    --text-2:#6E7A88;
+    --teal:#5FA8A0;
+    --amber:#E3B23C;
+    --rust:#B5533C;
+    --serif: 'Fraunces', serif;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg-0);color:var(--text-0);font-family:var(--sans);}
+  body{line-height:1.5;}
+  ::selection{background:var(--teal);color:var(--bg-0);}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:72px 0 48px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:18px;}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em;}
+  h1 em{font-style:italic;font-weight:400;color:var(--teal);}
+  .hero p.sub{font-size:17px;color:var(--text-1);max-width:56ch;margin:0 0 32px;}
+  .drift-svg{width:100%;height:120px;display:block;margin-top:8px;}
+  .drift-svg path{fill:none;stroke-width:2;}
+  .drift-svg .p1{stroke:var(--teal);opacity:.9;}
+  .drift-svg .p2{stroke:var(--amber);opacity:.55;}
+  .drift-svg .p3{stroke:var(--rust);opacity:.35;}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line);}
+  h2{font-family:var(--serif);font-weight:600;font-size:28px;margin:0 0 8px;}
+  h2 span.num{font-family:var(--mono);color:var(--text-2);font-size:14px;margin-right:12px;}
+  .section-lede{color:var(--text-1);max-width:62ch;margin:0 0 36px;font-size:15px;}
+
+  /* ---------- ABOUT / METHODOLOGY ---------- */
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:32px;}
+  .stat{background:var(--bg-1);padding:20px 18px;}
+  .stat .n{font-family:var(--mono);font-size:26px;color:var(--teal);}
+  .stat .l{font-size:12px;color:var(--text-2);margin-top:4px;}
+
+  details.method{background:var(--bg-1);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  details.method summary{cursor:pointer;font-family:var(--sans);font-weight:600;font-size:14px;color:var(--text-0);list-style:none;display:flex;align-items:center;justify-content:space-between;}
+  details.method summary::-webkit-details-marker{display:none;}
+  details.method summary::after{content:"+";font-family:var(--mono);color:var(--text-2);font-size:18px;}
+  details.method[open] summary::after{content:"–";}
+  details.method p{color:var(--text-1);font-size:14px;margin:14px 0 0;}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:20px;margin-right:8px;}
+  .tag.strong{background:rgba(95,168,160,.15);color:var(--teal);}
+  .tag.weak{background:rgba(227,178,60,.15);color:var(--amber);}
+  .tag.illustrative{background:rgba(181,83,60,.15);color:var(--rust);}
+
+  /* ---------- FORM ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:13px;color:var(--text-1);font-weight:500;}
+  select, input[type=number]{
+    background:var(--bg-2);border:1px solid var(--line);color:var(--text-0);
+    padding:10px 12px;border-radius:8px;font-family:var(--sans);font-size:14px;
+  }
+  select:focus, input:focus{outline:none;border-color:var(--teal);}
+
+  .likert{display:flex;flex-direction:column;gap:10px;padding:16px 18px;background:var(--bg-1);border:1px solid var(--line);border-radius:10px;}
+  .likert .q{font-size:14px;color:var(--text-0);}
+  .likert-scale{display:flex;gap:8px;}
+  .likert-scale button{
+    flex:1;padding:10px 0;background:var(--bg-2);border:1px solid var(--line);color:var(--text-1);
+    border-radius:6px;cursor:pointer;font-family:var(--mono);font-size:13px;transition:.15s;
+  }
+  .likert-scale button:hover{border-color:var(--teal);}
+  .likert-scale button.active{background:var(--teal);border-color:var(--teal);color:var(--bg-0);font-weight:600;}
+  .likert-endcaps{display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);}
+
+  .cta-row{margin-top:36px;display:flex;align-items:center;gap:16px;}
+  button.primary{
+    background:var(--teal);color:var(--bg-0);border:none;padding:14px 28px;border-radius:8px;
+    font-family:var(--sans);font-weight:600;font-size:15px;cursor:pointer;transition:.15s;
+  }
+  button.primary:hover{background:#71B8B0;}
+  button.primary:disabled{background:var(--bg-2);color:var(--text-2);cursor:not-allowed;}
+  .progress-note{font-family:var(--mono);font-size:12px;color:var(--text-2);}
+
+  /* ---------- RESULTS ---------- */
+  #results{display:none;}
+  .result-card{background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px;}
+  .result-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
+  .result-head h3{font-family:var(--serif);font-size:20px;margin:0;font-weight:600;}
+  .badge{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:20px;}
+  .risk-meter{height:10px;background:var(--bg-2);border-radius:6px;overflow:hidden;margin:16px 0 8px;}
+  .risk-fill{height:100%;border-radius:6px;transition:width .6s ease;}
+  .risk-label{font-family:var(--mono);font-size:13px;color:var(--text-1);}
+  .result-card p{color:var(--text-1);font-size:14px;margin:12px 0 0;}
+  .archetype-name{font-family:var(--serif);font-size:24px;color:var(--teal);margin:6px 0;}
+  .profile-bars{display:flex;flex-direction:column;gap:8px;margin-top:16px;}
+  .profile-bar-row{display:grid;grid-template-columns:140px 1fr 32px;align-items:center;gap:10px;}
+  .profile-bar-row .lbl{font-size:12px;color:var(--text-2);}
+  .profile-bar-track{height:6px;background:var(--bg-2);border-radius:4px;overflow:hidden;}
+  .profile-bar-fill{height:100%;background:var(--teal);border-radius:4px;}
+  .profile-bar-row .val{font-family:var(--mono);font-size:12px;color:var(--text-1);text-align:right;}
+
+  .disclaimer{background:var(--bg-2);border-left:3px solid var(--amber);padding:14px 18px;border-radius:0 8px 8px 0;font-size:13px;color:var(--text-1);margin-top:24px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:40px 0 60px;}
+  footer .crisis{background:var(--bg-1);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:28px;}
+  footer .crisis p{font-size:13px;color:var(--text-1);margin:6px 0 0;}
+  footer .meta{font-family:var(--mono);font-size:12px;color:var(--text-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  @media(max-width:640px){
+    .form-grid{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:1fr;}
+    header.hero{padding:48px 0 32px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">IIT Jammu Summer School · Data Science Project</div>
+    <h1>Driftline<br><em>where scrolling meets sleep</em></h1>
+    <p class="sub">A self-contained analysis of 481 real survey responses on social media habits and mental wellbeing — built to find genuine patterns, and to be honest about the ones that aren't there.</p>
+    <svg class="drift-svg" viewBox="0 0 900 120" preserveAspectRatio="none">
+      <path class="p3" id="wave3" d="M0,80 Q75,40 150,70 T300,60 T450,85 T600,50 T750,75 T900,55"/>
+      <path class="p2" id="wave2" d="M0,65 Q75,90 150,55 T300,80 T450,50 T600,90 T750,60 T900,80"/>
+      <path class="p1" id="wave1" d="M0,60 Q75,30 150,60 T300,40 T450,65 T600,35 T750,60 T900,45"/>
+    </svg>
+  </header>
+
+  <section id="about">
+    <h2><span class="num">01</span>What this is built on</h2>
+    <p class="section-lede">Unlike a lot of quick classroom datasets, this one comes from real people answering real questions about their own habits — which means the patterns underneath are worth trusting, with limits.</p>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n">481</div><div class="l">survey respondents</div></div>
+      <div class="stat"><div class="n">73.8%</div><div class="l">classifier recall, cross-validated</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">behavioral archetypes found</div></div>
+    </div>
+
+    <details class="method" open>
+      <summary><span><span class="tag strong">STRONG</span>Depression-risk signal</span></summary>
+      <p>A Random Forest trained on 16 behavioral and demographic features reliably distinguishes higher vs. lower depression scores — 73.8% recall, holding steady (±5.7%) across five cross-validation folds. <em>Bothered by worries</em> and <em>difficulty concentrating</em> carry the most weight. This app approximates that model's logic as a weighted score, since a full 200-tree forest can't run in a browser — treat the result as directionally meaningful, not the literal model output.</p>
+    </details>
+
+    <details class="method">
+      <summary><span><span class="tag weak">WEAK BUT REAL</span>Sleep association</span></summary>
+      <p>Social media behavior explains only about 4% of the variation in sleep issues (R² = 0.044) — a real but modest link. This app shows it as a soft directional note, not a number, because presenting false precision here would be misleading.</p>
+    </details>
+
+    <details class="method">
+      <summary><span><span class="tag illustrative">ILLUSTRATIVE</span>Behavioral archetypes</span></summary>
+      <p>K-Means clustering on usage and wellbeing patterns surfaced four distinct groups. Your archetype match below is the nearest of these four profiles by plain distance on raw survey scores — a descriptive sketch, not a diagnosis or a fixed category.</p>
+    </details>
+  </section>
+
+  <section id="quiz">
+    <h2><span class="num">02</span>Where do you land?</h2>
+    <p class="section-lede">Answer honestly — this stays in your browser and is never sent anywhere.</p>
+
+    <form id="quizForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" min="10" max="90" value="20" required>
+        </div>
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender"><option>Female</option><option>Male</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="occupation">Occupation status</label>
+          <select id="occupation"><option>School Student</option><option>University Student</option><option>Salaried Worker</option><option>Retired</option></select>
+        </div>
+        <div class="field">
+          <label for="relationship">Relationship status</label>
+          <select id="relationship"><option>Single</option><option>In a relationship</option><option>Married</option><option>Divorced</option></select>
+        </div>
+        <div class="field full">
+          <label for="dailytime">Average daily social media time</label>
+          <select id="dailytime">
+            <option value="0.5">Less than an hour</option>
+            <option value="1.5">Between 1 and 2 hours</option>
+            <option value="2.5" selected>Between 2 and 3 hours</option>
+            <option value="3.5">Between 3 and 4 hours</option>
+            <option value="4.5">Between 4 and 5 hours</option>
+            <option value="6.0">More than 5 hours</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="likertContainer" style="margin-top:28px;display:flex;flex-direction:column;gap:14px;"></div>
+
+      <div class="cta-row">
+        <button type="submit" class="primary">See my results</button>
+        <span class="progress-note" id="progressNote">12 quick scale questions above</span>
+      </div>
+    </form>
+  </section>
+
+  <section id="results">
+    <h2><span class="num">03</span>Your snapshot</h2>
+    <p class="section-lede">Three views on the same set of answers — weighted differently because the underlying evidence for each is different.</p>
+
+    <div class="result-card">
+      <div class="result-head">
+        <h3>Depression-risk signal</h3>
+        <span class="badge" id="riskBadge" style="background:rgba(95,168,160,.15);color:var(--teal);">LOW</span>
+      </div>
+      <div class="risk-meter"><div class="risk-fill" id="riskFill" style="width:0%;background:var(--teal);"></div></div>
+      <div class="risk-label" id="riskLabel">Score: —</div>
+      <p id="riskExplain"></p>
+    </div>
+
+    <div class="result-card">
+      <div class="result-head">
+        <h3>Nearest behavioral archetype</h3>
+        <span class="badge" id="archSize" style="background:rgba(255,255,255,.06);color:var(--text-1);"></span>
+      </div>
+      <div class="archetype-name" id="archName">—</div>
+      <p id="archDesc"></p>
+      <div class="profile-bars" id="profileBars"></div>
+    </div>
+
+    <div class="result-card">
+      <h3>Sleep association</h3>
+      <p id="sleepNote"></p>
+    </div>
+
+    <div class="disclaimer">
+      This tool reflects statistical patterns in a 481-person survey sample. It is not a diagnostic instrument and cannot assess any individual's mental health. If anything here concerns you, please talk to a doctor, counsellor, or someone you trust.
+    </div>
+  </section>
+
+  <footer>
+    <div class="crisis">
+      <strong style="font-size:14px;">If you're struggling right now</strong>
+      <p>In India, you can reach the Tele-MANAS mental health helpline anytime at <strong>14416</strong> or <strong>1800-891-4416</strong>. iCall (TISS) is available at <strong>9152987821</strong>, Monday–Saturday. You don't have to be in crisis to reach out.</p>
+    </div>
+    <div class="meta">
+      <span>Driftline · Client-side inference, no server, no data collection</span>
+      <span>Dataset: Social Media and Mental Health (souvikahmed071, Kaggle) · 481 responses</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const MODEL = {"classifier": {"feature_names": ["age", "gender_enc", "occupation_enc", "relationship_enc", "daily_time_hours", "purposeless_use", "distracted_by_sm", "restless_without_sm", "easily_distracted", "bothered_by_worries", "difficulty_concentrating", "compares_to_others", "comparison_feelings", "seeks_validation", "interest_fluctuation", "sleep_issues"], "feature_importances": {"age": 0.08476134437019545, "gender_enc": 0.027252971515562642, "occupation_enc": 0.02924005822859615, "relationship_enc": 0.027775912311232113, "daily_time_hours": 0.058783659503833956, "purposeless_use": 0.04141276247552567, "distracted_by_sm": 0.0491431349922782, "restless_without_sm": 0.05561723752265501, "easily_distracted": 0.042535136776750034, "bothered_by_worries": 0.16283679656917233, "difficulty_concentrating": 0.10724217458971305, "compares_to_others": 0.0765623430288054, "comparison_feelings": 0.0435338427526615, "seeks_validation": 0.05509394968973497, "interest_fluctuation": 0.07764074978713614, "sleep_issues": 0.060567925886147386}, "cv_recall_mean": 0.737746806039489, "cv_recall_std": 0.05691483546074374}, "regressor": {"feature_names": ["age", "gender_enc", "daily_time_hours", "purposeless_use", "distracted_by_sm", "restless_without_sm", "easily_distracted", "bothered_by_worries", "difficulty_concentrating"], "r2_score": 0.04413083840775833, "rmse": 1.430822210409874}, "cluster_centers": [[-0.4711761163711481, -0.4691373958630981, -0.46970630123409, -0.7089787217843677, 0.3166955892486167, -0.2557552343636387, 0.10509444301149747, 0.2318152086996571], [0.5556006202519205, 0.5708277188204776, 0.6767618721850156, 0.664006022864243, 0.7212364086460865, 0.45017225683922407, 0.8077324398875751, 0.5595810915986071], [0.3093127282397255, 0.3140100236320388, 0.30788167033653274, 0.3409056938799588, -0.4917210039186328, -0.009921922251326834, -0.45753929833329704, -0.44675646667576796], [-0.9620029205117693, -1.0052546071699675, -1.225980090525333, -0.8869591626308172, -1.3139111556841723, -0.5803126511238587, -1.2344940158227367, -0.9010494747052333]], "cluster_cols": ["daily_time_hours", "purposeless_use", "distracted_by_sm", "restless_without_sm", "bothered_by_worries", "seeks_validation", "feels_depressed", "sleep_issues"], "label_encoders": {"gender": ["Female", "Male", "Other"], "occupation": ["Retired", "Salaried Worker", "School Student", "University Student"], "relationship": ["Divorced", "In a relationship", "Married", "Single"]}, "time_map": {"Less than an Hour": 0.5, "Between 1 and 2 hours": 1.5, "Between 2 and 3 hours": 2.5, "Between 3 and 4 hours": 3.5, "Between 4 and 5 hours": 4.5, "More than 5 hours": 6.0}, "cluster_archetypes": {"0": {"name": "Quiet Worrier", "size": 110, "profile": {"daily_time_hours": 2.71, "purposeless_use": 3.04, "distracted_by_sm": 2.71, "restless_without_sm": 1.73, "bothered_by_worries": 3.96, "seeks_validation": 2.13, "feels_depressed": 3.39, "sleep_issues": 3.54}}, "1": {"name": "At-Risk Heavy User", "size": 159, "profile": {"daily_time_hours": 4.52, "purposeless_use": 4.17, "distracted_by_sm": 4.22, "restless_without_sm": 3.43, "bothered_by_worries": 4.48, "seeks_validation": 3.0, "feels_depressed": 4.31, "sleep_issues": 4.01}}, "2": {"name": "Casual Heavy User", "size": 109, "profile": {"daily_time_hours": 4.09, "purposeless_use": 3.89, "distracted_by_sm": 3.73, "restless_without_sm": 3.03, "bothered_by_worries": 2.94, "seeks_validation": 2.43, "feels_depressed": 2.65, "sleep_issues": 2.55}}, "3": {"name": "Balanced User", "size": 73, "profile": {"daily_time_hours": 1.84, "purposeless_use": 2.45, "distracted_by_sm": 1.71, "restless_without_sm": 1.51, "bothered_by_worries": 1.89, "seeks_validation": 1.73, "feels_depressed": 1.63, "sleep_issues": 1.89}}}};
+
+const LIKERT_QUESTIONS = [
+  {id:'purposeless_use', q:'How often do you use social media without a specific purpose?', lo:'Rarely', hi:'Very often'},
+  {id:'distracted_by_sm', q:'How often do you get distracted by social media when busy with something else?', lo:'Rarely', hi:'Very often'},
+  {id:'restless_without_sm', q:'Do you feel restless if you haven\'t used social media in a while?', lo:'Not at all', hi:'Extremely'},
+  {id:'easily_distracted', q:'On a scale of 1–5, how easily distracted are you generally?', lo:'Not easily', hi:'Very easily'},
+  {id:'bothered_by_worries', q:'On a scale of 1–5, how much are you bothered by worries?', lo:'Not at all', hi:'A great deal'},
+  {id:'difficulty_concentrating', q:'Do you find it difficult to concentrate on things?', lo:'Never', hi:'Constantly'},
+  {id:'compares_to_others', q:'How often do you compare yourself to successful people via social media?', lo:'Never', hi:'Very often'},
+  {id:'comparison_feelings', q:'Generally, how do those comparisons make you feel? (1 = fine, 5 = quite bad)', lo:'Fine', hi:'Quite bad'},
+  {id:'seeks_validation', q:'How often do you look for validation from social media features (likes, comments)?', lo:'Never', hi:'Very often'},
+  {id:'feels_depressed', q:'How often do you feel depressed or down?', lo:'Never', hi:'Very often'},
+  {id:'interest_fluctuation', q:'How frequently does your interest in daily activities fluctuate?', lo:'Rarely', hi:'Very frequently'},
+  {id:'sleep_issues', q:'How often do you face issues with sleep?', lo:'Rarely', hi:'Very often'},
+];
+
+const answers = {};
+
+function buildLikertUI(){
+  const container = document.getElementById('likertContainer');
+  LIKERT_QUESTIONS.forEach(item=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'likert';
+    wrap.innerHTML = `
+      <div class="q">${item.q}</div>
+      <div class="likert-scale" data-id="${item.id}">
+        ${[1,2,3,4,5].map(v=>`<button type="button" data-val="${v}">${v}</button>`).join('')}
+      </div>
+      <div class="likert-endcaps"><span>${item.lo}</span><span>${item.hi}</span></div>
+    `;
+    container.appendChild(wrap);
+  });
+
+  container.addEventListener('click', e=>{
+    if(e.target.tagName !== 'BUTTON') return;
+    const scaleDiv = e.target.closest('.likert-scale');
+    const id = scaleDiv.dataset.id;
+    const val = parseInt(e.target.dataset.val);
+    answers[id] = val;
+    [...scaleDiv.children].forEach(b=>b.classList.toggle('active', parseInt(b.dataset.val)===val));
+    updateProgress();
+  });
+}
+
+function updateProgress(){
+  const answered = LIKERT_QUESTIONS.filter(q=>answers[q.id]!==undefined).length;
+  document.getElementById('progressNote').textContent = `${answered} of ${LIKERT_QUESTIONS.length} scale questions answered`;
+}
+
+function minmax(name){
+  // approximate 1-5 scale features to 0-1, age/time separately
+  return {min:1, max:5};
+}
+
+function computeRiskScore(){
+  const imp = MODEL.classifier.feature_importances;
+  let weightedSum = 0, totalWeight = 0;
+
+  const age = parseFloat(document.getElementById('age').value) || 20;
+  const dailyTime = parseFloat(document.getElementById('dailytime').value);
+
+  const normalized = {
+    age: Math.min(Math.max((age - 13) / (60 - 13), 0), 1),
+    gender_enc: 0.5, occupation_enc: 0.5, relationship_enc: 0.5, // demographic encodings contribute little weight; neutral midpoint
+    daily_time_hours: dailyTime / 6.0,
+  };
+  LIKERT_QUESTIONS.forEach(q=>{
+    if(q.id !== 'feels_depressed'){ // exclude the target itself from its own risk score
+      normalized[q.id] = ((answers[q.id]||3) - 1) / 4;
+    }
+  });
+
+  Object.keys(imp).forEach(feat=>{
+    if(feat === 'sleep_issues' && normalized[feat]===undefined) return;
+    const val = normalized[feat];
+    if(val === undefined) return;
+    weightedSum += imp[feat] * val;
+    totalWeight += imp[feat];
+  });
+
+  return totalWeight ? (weightedSum/totalWeight) : 0.5;
+}
+
+function computeArchetype(){
+  const userVec = {
+    daily_time_hours: parseFloat(document.getElementById('dailytime').value),
+    purposeless_use: answers.purposeless_use || 3,
+    distracted_by_sm: answers.distracted_by_sm || 3,
+    restless_without_sm: answers.restless_without_sm || 3,
+    bothered_by_worries: answers.bothered_by_worries || 3,
+    seeks_validation: answers.seeks_validation || 3,
+    feels_depressed: answers.feels_depressed || 3,
+    sleep_issues: answers.sleep_issues || 3,
+  };
+
+  let best = null, bestDist = Infinity;
+  Object.entries(MODEL.cluster_archetypes).forEach(([id, arche])=>{
+    let dist = 0;
+    MODEL.cluster_cols.forEach(col=>{
+      const d = (userVec[col] - arche.profile[col]);
+      dist += d*d;
+    });
+    dist = Math.sqrt(dist);
+    if(dist < bestDist){ bestDist = dist; best = arche; }
+  });
+  return {best, userVec};
+}
+
+const ARCHETYPE_DESCRIPTIONS = {
+  "Quiet Worrier": "Moderate usage, but worry and low mood run higher than usage alone would predict. Distress here doesn't seem to track screen time.",
+  "At-Risk Heavy User": "Heaviest usage, most restlessness without social media, highest worry and lowest sleep quality of the four groups — the clearest at-risk profile in the sample.",
+  "Casual Heavy User": "Heavy usage without much accompanying distress — a reminder that time spent alone isn't the whole story.",
+  "Balanced User": "Lowest usage and lowest distress across every measure — the healthiest baseline profile in the dataset."
+};
+
+document.getElementById('quizForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const answeredCount = LIKERT_QUESTIONS.filter(q=>answers[q.id]!==undefined).length;
+  if(answeredCount < LIKERT_QUESTIONS.length){
+    alert(`Please answer all ${LIKERT_QUESTIONS.length} scale questions — ${answeredCount} done so far.`);
+    return;
+  }
+
+  // Risk score
+  const score = computeRiskScore();
+  const pct = Math.round(score*100);
+  let level, color;
+  if(score < 0.4){ level='LOW'; color='var(--teal)'; }
+  else if(score < 0.65){ level='MODERATE'; color='var(--amber)'; }
+  else { level='ELEVATED'; color='var(--rust)'; }
+
+  document.getElementById('riskFill').style.width = pct+'%';
+  document.getElementById('riskFill').style.background = color;
+  document.getElementById('riskBadge').textContent = level;
+  document.getElementById('riskBadge').style.color = color;
+  document.getElementById('riskBadge').style.background = color.replace(')',',.15)').replace('var(--','rgba(var(--rgb-');
+  document.getElementById('riskBadge').style.background = 'rgba(255,255,255,.08)';
+  document.getElementById('riskLabel').textContent = `Weighted score: ${pct}/100`;
+  document.getElementById('riskExplain').textContent = level==='LOW'
+    ? "Your answers pattern most closely with lower-risk survey respondents. This reflects the model's strongest, cross-validated signal (73.8% recall)."
+    : level==='MODERATE'
+    ? "Your answers show a mixed pattern — some markers align with higher-risk respondents in the survey, others don't."
+    : "Your answers pattern closely with the higher-risk group in this survey on the features that mattered most to the model — particularly worry and concentration difficulty.";
+
+  // Archetype
+  const {best} = computeArchetype();
+  document.getElementById('archName').textContent = best.name;
+  document.getElementById('archSize').textContent = `${best.size} of 481 respondents`;
+  document.getElementById('archDesc').textContent = ARCHETYPE_DESCRIPTIONS[best.name];
+
+  const barsHtml = MODEL.cluster_cols.map(col=>{
+    const v = best.profile[col];
+    const maxScale = col==='daily_time_hours' ? 6 : 5;
+    const pctBar = Math.min((v/maxScale)*100, 100);
+    return `<div class="profile-bar-row">
+      <div class="lbl">${col.replace(/_/g,' ')}</div>
+      <div class="profile-bar-track"><div class="profile-bar-fill" style="width:${pctBar}%;"></div></div>
+      <div class="val">${v.toFixed(2)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('profileBars').innerHTML = barsHtml;
+
+  // Sleep note
+  const sleepDirection = (answers.bothered_by_worries + answers.restless_without_sm + parseFloat(document.getElementById('dailytime').value)/1.2) > 9
+    ? "trending toward more reported sleep issues"
+    : "not showing a strong pull in either direction";
+  document.getElementById('sleepNote').textContent =
+    `Social media behavior only explains about 4% of the variation in sleep issues across this sample (R² = 0.044) — too weak to give you a specific number. Based on your worry and restlessness answers, your pattern is ${sleepDirection}, but treat this as a footnote, not a forecast.`;
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+buildLikertUI();
+</script>
+</body>
+</html>
