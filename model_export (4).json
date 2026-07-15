@@ -1,0 +1,76 @@
+{
+  "classifier": {
+    "feature_importances": {
+      "age": 0.019350231885043603,
+      "gender": 0.010086535627630476,
+      "daily_social_media_hours": 0.26270278012711457,
+      "platform_usage": 0.006465544001762845,
+      "sleep_hours": 0.32856030490230437,
+      "screen_time_before_sleep": 0.02839103153452237,
+      "academic_performance": 0.052743331144262245,
+      "physical_activity": 0.031134086910692173,
+      "social_enc": 0.0070470994424494,
+      "anxiety_level": 0.2535190544242179
+    },
+    "trees": "placeholder - RF not directly exportable, see note below"
+  },
+  "regressor_r2": -0.13211388339752728,
+  "cluster_centers": [
+    [
+      0.8479977477360481,
+      -0.10385050188875025,
+      0.451225716876374,
+      0.04412347215626553,
+      -0.6207004026331653,
+      0.5569614877909765
+    ],
+    [
+      -0.7672719586242489,
+      -0.3678018959094355,
+      -0.10212087097300405,
+      -0.07646480592523326,
+      0.5016636040836902,
+      0.7706092874298452
+    ],
+    [
+      -0.5795953641842295,
+      0.29230727036355336,
+      -0.14260637267041662,
+      -0.15013309732759175,
+      -0.835006573375919,
+      -0.7525104967942455
+    ],
+    [
+      0.6094896924001628,
+      0.22160613968115025,
+      -0.19443830440202692,
+      0.19695816426174187,
+      0.9207088082029271,
+      -0.6639418592272021
+    ]
+  ],
+  "cluster_cols": [
+    "daily_social_media_hours",
+    "sleep_hours",
+    "screen_time_before_sleep",
+    "stress_level",
+    "anxiety_level",
+    "addiction_level"
+  ],
+  "label_encoders": {
+    "gender": [
+      "female",
+      "male"
+    ],
+    "platform": [
+      "Both",
+      "Instagram",
+      "TikTok"
+    ],
+    "social": [
+      "high",
+      "low",
+      "medium"
+    ]
+  }
+}
